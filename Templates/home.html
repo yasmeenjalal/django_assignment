@@ -1,0 +1,134 @@
+{% load static %}
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HOME PAGE STUDENT INFO</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .card {
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        width: 90%;
+        max-width: 450px;
+        margin: 20px 0;
+        padding: 35px;
+        text-align: center;
+        opacity: 0; /* للـ JavaScript Animation */
+        transform: translateY(20px);
+        transition: all 0.5s ease-in-out;
+      }
+      .card.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .card img {
+        width: 130px;
+        height: 130px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #4a90e2;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 10px rgba(74, 144, 226, 0.3);
+        transition: transform 0.3s ease;
+      }
+      .card img:hover {
+        transform: scale(1.05);
+      }
+      .card h2 {
+        margin: 10px 0 20px 0;
+        color: #2c3e50;
+        font-size: 24px;
+      }
+      .info-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid #edf2f7;
+        font-size: 15px;
+        color: #4a5568;
+      }
+      .info-row:last-child {
+        border-bottom: none;
+      }
+      .info-row span.label {
+        font-weight: bold;
+        color: #4a90e2;
+      }
+      .welcome-toast {
+        margin-top: 15px;
+        font-size: 13px;
+        color: #718096;
+        font-style: italic;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card" id="profileCard">
+      {% if student %} {% if student.photo %}
+      <img src="{{ student.photo.url }}" alt="{{ student.full_name }}" />
+      {% endif %}
+      <h2>{{ student.full_name }}</h2>
+
+      <div class="info-row">
+        <span class="label"> STUDENT ID </span>
+        <span>{{ student.university_id }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label"> AGE </span>
+        <span>{{ student.age }} years </span>
+      </div>
+      <div class="info-row">
+        <span class="label">DATE OF BIRTH </span>
+        <span>{{ student.date_of_birth }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label"> ADDRESS</span>
+        <span>{{ student.address }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">SALARY </span>
+        <span>${{ student.salary }}</span>
+      </div>
+      <div class="welcome-toast" dir="rtl" id="welcomeMsg"></div>
+      {% else %}
+      <p dir="rtl">
+        لا توجد بيانات مسجلة حتى الآن. الرجاء إدخال البيانات من صفحة الـ Admin.
+      </p>
+      {% endif %}
+    </div>
+
+    <!-- كود جافا سكربت خفيف وظريف -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const card = document.getElementById("profileCard");
+        setTimeout(() => {
+          card.classList.add("visible");
+        }, 150);
+
+        const welcomeMsg = document.getElementById("welcomeMsg");
+        if (welcomeMsg) {
+          const hour = new Date().getHours();
+          let greeting = "أهلاً بكِ يا ياسمين في نظام إدارة البيانات المميز ✨";
+          if (hour < 12) {
+            greeting = "صباح الخير والتألق! ☀️ أهلاً بكِ في نظام البيانات";
+          } else if (hour < 18) {
+            greeting = "مساء النشاط والإنجاز! 💻 أهلاً بكِ في نظام البيانات";
+          }
+          welcomeMsg.textContent = greeting;
+        }
+      });
+    </script>
+  </body>
+</html>

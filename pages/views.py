@@ -1,5 +1,6 @@
-from django.shortcuts import render
 from datetime import datetime
+from django.shortcuts import render
+from .models import StudentProfile
 
 
 def index(request):
@@ -13,3 +14,7 @@ def index(request):
         'major': 'web',
     }
     return render(request, 'pages/index.html', context)
+
+def home_view(request):
+    student = StudentProfile.objects.last()
+    return render(request, 'home.html', {'student': student})
